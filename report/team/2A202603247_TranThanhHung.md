@@ -7,11 +7,11 @@
 ## Ghi nhận cá nhân
 | Câu | Trả lời của tôi |
 | --- | --- |
-| Vai của tôi hôm nay | P1 — Trưởng guideline: phân tích `track_health_01..04.csv` (41 tracks) và chốt 6 ngưỡng trong `ket-qua/thresholds.yaml` |
-| Một ngưỡng tôi đề xuất, con số làm căn cứ | `moving_speed_ms: 1.5` dựa trên phân bố `speed_ms` tách 2 cụm (xe đỗ `≤ 0.58 m/s`, xe chạy `≥ 6.77 m/s`, n=41) |
-| Một cờ tôi đã xem trên CVAT | (Chờ thành viên tự điền sau khi mở ảnh trên CVAT: seq / frame / track / cam, đúng hay sai, vì sao) |
-| Một lần tôi đổi ý khi thấy số liệu mới | (Chờ thành viên tự điền) |
-| Calibration hay đồng bộ: dấu hiệu tôi tin nhất | So sánh xe đỗ vs xe chạy kết hợp CUSUM và hệ số góc OLS theo vận tốc |
+| Vai của tôi hôm nay | P1 — Trưởng guideline: phân tích 41 track trong `track_health_01..04.csv`, chốt ngưỡng trong `ket-qua/thresholds.yaml` và trình bày căn cứ phân bố cho từng ngưỡng |
+| Một ngưỡng tôi đề xuất, con số làm căn cứ | `moving_speed_ms: 1.5`: tốc độ trung vị của xe đỗ cao nhất là `0.75 m/s` (seq04 track 3), xe chạy thấp nhất là `6.77 m/s` (seq01 track 9), n=41. `1.5` nằm trong khoảng trống 0.75–6.77 m/s, tức là tách cụm, không lấy trung bình hai loại xe |
+| Một cờ tôi đã xem trên CVAT | _(Tự điền sau khi xem ảnh: seq / frame / track / cam, Confirm hay Reject, con số bạn thấy)_ |
+| Một lần tôi đổi ý khi thấy số liệu mới | _(Tự điền: lúc đầu bạn nghĩ gì, con số nào làm bạn đổi ý)_ |
+| Calibration hay đồng bộ: dấu hiệu tôi tin nhất | So xe đỗ với xe chạy trên cùng camera. `sequence_01/cam03`: từ frame 8 cả xe đỗ (trung vị 17.8 px) lẫn xe chạy (20.5 px) cùng lệch, trước frame 8 chỉ 1.3 / 2.9 px → calibration. `sequence_03/cam05` frame 0–9: xe đỗ khớp (1.9 px) còn xe chạy lệch 11.3 px → đồng bộ thời gian |
 
 ## Exit ticket (3 câu — thành viên tự hoàn thiện)
 1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
