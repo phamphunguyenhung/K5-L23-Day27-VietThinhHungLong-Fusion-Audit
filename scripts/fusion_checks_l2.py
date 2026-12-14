@@ -204,6 +204,40 @@ def no_support(ctx):
     return out
 
 
+@rule("support_drop")
+def support_drop(ctx):
+    """LiDAR point support drops below 30% of the track's own baseline (first 3 frames) for >=2 frames."""
+    out, clouds = [], {}
+    for tid, rows in ctx["tracks"].items():
+        pts_list = []
+        for row in rows:
+            if row["frame"] not in clouds:
+                clouds[row["frame"]] = read_pcd_xyz(ctx["dir"] / f"lidar/{row['frame']:06d}.pcd")
+            cloud = clouds[row["frame"]]
+            above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]
+            pts_list.append((row["frame"], points_in_box(above_floor, row)))
+        ref = float(np.median([p for _, p in pts_list[:3]])) if pts_list else 0.0
+        if ref < 15:
+            continue
+        bad = [f for f, p in pts_list if p < 0.3 * ref]
+        for start, end in runs(bad, 2):
+            min_p = min(p for f, p in pts_list if start <= f <= end)
+            out.append(flag(ctx, "support", "support_drop", f"{min_p}/{ref:.0f} pts", "", tid, start, end))
+    return out
+
+
+@rule("ground_float")
+def ground_float(ctx):
+    """Cuboid bottom floating or sunken > 0.30 m relative to nominal ground plane z = -1.8 m."""
+    out = []
+    for tid, rows in ctx["tracks"].items():
+        bad = [r["frame"] for r in rows if abs((r["z"] - r["h"] / 2) - (-1.8)) > 0.30]
+        for start, end in runs(bad):
+            worst = max((abs((r["z"] - r["h"] / 2) - (-1.8)) for r in rows if start <= r["frame"] <= end))
+            out.append(flag(ctx, "label", "ground_float", f"|dz|={worst:.2f} m", "", tid, start, end))
+    return out
+
+
 def rule_template(ctx):
     """Copy me (branch B). Rename, add @rule("your_name") above, add the name to rules_on.
 

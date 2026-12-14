@@ -23,9 +23,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: `track 1` (`0.58 m/s`, residual `cam01: 1.0 px`, `cam05: 1.4 px`), `track 2` (`0.57 m/s`, `cam01: 0.9 px`, `cam03: 1.1 px`)
+- Xe chạy track: `track 7` (`13.05 m/s`, `cam01: 0.8 px`, `cam03: 3.0 px`, `cam05: 2.3 px`), `track 10` (`13.36 m/s`, `cam01: 1.6 px`, `cam03: 1.1 px`, `cam05: 1.0 px`)
+- Nhân chứng đang bất đồng (nếu có): Tại frame 0 cả 3 nhân chứng đồng thuận (`0.3–3.4 px`); từ frame 8 trở đi `cam03` lệch calibration (`1.10 deg`) trên cả xe đỗ lẫn xe chạy, và `track 3` phình kích thước từ frame 10 (`+25%`).
 
 ## Cá nhân
 

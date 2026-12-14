@@ -1,0 +1,13 @@
+# Day 27 · ngưỡng của nhóm VietThinhHungLong. Mỗi dòng một lý do lấy từ track_health_01..04.csv (n=41 tracks).
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: lọc nhiễu 1-2 frame đơn lẻ; 41 track có median_residual_px=2.55px (p95=4.89px), lỗi calib_step kéo dài >=3 frame liên tiếp
+moving_px: 6.0          # lý do: p95 median_residual_px=4.89px (MAD=0.80px, n=40), chọn 6.0px (> p95 + 1px) tách sai số đồng bộ xe chạy khỏi nhiễu tĩnh
+moving_speed_ms: 1.5    # lý do: phân bố speed_ms (n=41) tách hai cụm rõ rệt: xe đỗ <=0.58 m/s và xe chạy >=6.77 m/s; 1.5 m/s nằm giữa khoảng trống
+size_cv: 0.04           # lý do: n=41 track có size_cv p95=0.021 (median=0.000, outlier=0.111); chọn 0.04 để ngưỡng 2*size_cv=8% bắt biến dạng kích thước
+yaw_jump_deg: 90        # lý do: n=41 track có max_yaw_jump_deg p95=0.0 deg (p99=108.0 deg, outlier=180.0 deg); 90 deg bắt mọi đảo đầu 180 deg
+v_max_car_ms: 35        # lý do: max tốc độ bước thực tế trên seq01/02/04 là 14.1 m/s (n=41), còn ID swap ở seq03 đạt 84.5 m/s; chọn 35 m/s
+no_support_frames: 3    # lý do: mọi track thật có >=10 điểm LiDAR/frame, riêng ghost track 90 có 0 pts trong 8 frame liên tiếp; 3 frame lọc che khuất ngắn
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, support_drop, ground_float]
