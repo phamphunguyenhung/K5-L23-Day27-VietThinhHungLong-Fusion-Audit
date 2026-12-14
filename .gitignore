@@ -20,6 +20,9 @@ coach_*
 .cvat-*credentials*
 __pycache__/
 .venv/
+node_modules/
+dist/
+.wrangler/
 
 # Public PandaSet CVAT captures for the README (no VinFast data)
 !docs/images/cvat/mot-frame-cvat-3d.png

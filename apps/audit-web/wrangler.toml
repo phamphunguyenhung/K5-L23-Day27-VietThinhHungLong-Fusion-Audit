@@ -1,0 +1,8 @@
+name = "day27-fusion-audit"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "day27-fusion-audit-db"
+database_id = "384c1501-d06f-4a8f-9a0a-89601e796448"

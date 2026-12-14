@@ -12,6 +12,11 @@
 
 <p align="center"><b>Bài nhóm (4–5 người)</b> · Một repo fork công khai chung, từng thành viên tự nộp link trên LMS · Tài liệu đầy đủ dạng HTML: mở tệp cục bộ <code>docs/lab-day27.html</code> bằng trình duyệt sau khi clone.</p>
 
+> **Fusion Audit Workspace (Nhóm VietThinhHungLong):** **https://day27-fusion-audit.pages.dev**
+> - Hướng dẫn nhanh 5 thành viên: [docs/team_quickstart.md](docs/team_quickstart.md)
+> - Guideline kiểm định 7 loại lỗi: [docs/guideline_qc.md](docs/guideline_qc.md)
+> - Hướng dẫn deploy Cloudflare Pages + D1: [docs/deployment.md](docs/deployment.md)
+
 ---
 
 ## Bài này làm gì
