@@ -17,4 +17,10 @@
 ## 3. CVAT Bonus & Trạng thái hiện tại
 - Đã triển khai `ket-qua/tinh-nang/fusion_audit_assistant.py` (3 lệnh CLI) gồm Smart Audit Queue (`local/audit_queue.html`), Calibration & Sync Inspector (CUSUM + OLS) và Audit Budget Guard.
 - **Xác nhận trực quan & QC 6 (`P4`):** Đã hoàn tất **19/30 lượt mở ảnh** trong `ket-qua/audit_log.csv` (`seq01`: 6, `seq02`: 3, `seq03`: 6, `seq04`: 4), xác nhận **8/8 cờ đúng** (`precision = 8/8 = 100%`, `0` cờ sai) và kiểm mẫu sạch toàn bộ camera không có cờ; cập nhật đồng bộ `ket-qua/flags_01..04.csv`, `ket-qua/check_report.md`, `ket-qua/qc6.csv` và `ket-qua/decision.md`.
-- **Việc còn chờ:** Đẩy tag `lock-d27` lúc phút 80, sau đó chạy holdout `sequence_05` (`ket-qua/flags_holdout.csv`) một lần duy nhất khi coach phát dữ liệu (còn dư 11 lượt trong quỹ 30 lượt mở ảnh cho holdout).
+
+## 4. Holdout `sequence_05`
+- Chạy một lần sau tag `lock-d27` (`bc56e5e`) với ngưỡng đã khóa; kết quả ở `ket-qua/flags_holdout.csv` gồm **3 cờ**:
+  - `calib_step` · `cam01` frame 12–19 (`0.75 deg`; CUSUM CP tại frame 12, `2.18 -> 13.01 px`).
+  - `implied_speed` · `track 3` (`95 m/s`) và `track 8` (`91 m/s`) frame 14–15, nghi ID swap.
+- **Chưa xác nhận bằng mắt** 3 cờ này (quỹ còn 11/30 lượt).
+- **QC 6:** `cam01` Rework (`SNS`); `cam03`, `cam05` Hold (`LBL`, chờ xác nhận và sửa ID swap).

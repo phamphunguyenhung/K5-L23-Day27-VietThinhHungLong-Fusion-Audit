@@ -10,6 +10,4 @@ no_support_frames: 3    # lý do: mọi track thật có >=10 điểm LiDAR/fram
 min_points: 10          # lý do: track thật ít điểm nhất vẫn có 211 điểm/frame (seq04 track 3, tính cả điểm mặt đường); ghost track 90 có 0 điểm trên mặt đường; 10 nằm xa cả hai
 match_gate_px: 120      # lý do: lệch thật lớn nhất đo được là ~29 px (seq01 cam03 từ frame 8); cổng 120 px giữ được cặp ghép khi lệch calib/sync lớn gấp ~4 lần
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}  # lý do: xe con bình thường l 4.21-4.79, w 1.75-1.95, h 1.46-1.59 m (n=40); track 5 seq04 dài 9.50 m nằm ngoài; dải rộng để không báo nhầm xe con thật
-rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, support_drop, ground_float]  # lý do: 6 luật có sẵn + 2 luật nhánh B; chưa có yaw_flip (xem ghi chú dưới)
-# Cần kiểm trước khi khoá: yaw_jump_deg có ngưỡng nhưng rules_on không có luật yaw_flip.
-# Nếu fusion_checks_l2.py không dùng yaw_jump_deg trong luật khác, lỗi đảo đầu ở seq03 track 2 sẽ không ra cờ.
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, support_drop, ground_float]  # lý do: 6 luật có sẵn + 2 luật nhánh B; cờ yaw_flip do luật size_drift sinh ra, dùng yaw_jump_deg

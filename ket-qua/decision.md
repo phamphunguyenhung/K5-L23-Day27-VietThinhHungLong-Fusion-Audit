@@ -1,6 +1,6 @@
 # Quyết định QC 6 · Day 27 (Nhóm VietThinhHungLong)
 
-> Nguyên tắc: Quyết định theo **đơn vị nhỏ nhất có bằng chứng** (camera từ frame F, một track, đoạn frame, hoặc cả sequence). Đã hoàn tất **19/30 lượt xác nhận trực quan** trong `ket-qua/audit_log.csv` (`8/8` cờ đúng, `0` cờ sai; kiểm mẫu sạch các camera không có cờ). Riêng `sequence_05` giữ **Hold** chờ dữ liệu holdout sau tag `lock-d27`.
+> Nguyên tắc: Quyết định theo **đơn vị nhỏ nhất có bằng chứng** (camera từ frame F, một track, đoạn frame, hoặc cả sequence). Đã hoàn tất **19/30 lượt xác nhận trực quan** trong `ket-qua/audit_log.csv` (`8/8` cờ đúng, `0` cờ sai; kiểm mẫu sạch các camera không có cờ). `sequence_05` (holdout) đã chạy một lần sau tag `lock-d27`, ra 3 cờ và **chưa xác nhận bằng mắt**: `cam01` ghi **Rework** dựa trên số đo (CUSUM, xe đỗ/xe chạy, OLS), `cam03` và `cam05` ghi **Hold**.
 
 ## 1. Bảng quyết định theo đơn vị nhỏ nhất
 
@@ -18,5 +18,5 @@
 | `sequence_04` | `track 90` **frame 4–11** | **Rework** | `LBL` | `no_support`: `0 điểm LiDAR` trên mặt đường trong 8 frame liên tiếp; ảnh `cam01` frame 7 là mặt đường trống không có xe (ghost cuboid) | Xóa box ma `track 90` frame 4–11 khỏi `labels.json` |
 | `sequence_04` | `cam01`, `cam03`, `cam05` (phần cảm biến) | **Release** | — | Residual bình thường (`1.79–3.08 px`), đã xác nhận ảnh `cam03` frame 5 (`T7=3.9 px`) và `cam05` frame 5 (`T7=2.7 px`) | Đạt chuẩn cảm biến (trong `qc6.csv`, `cam01` ghi `Rework` mức `LBL` gắn 2 lỗi nhãn `track 5` & `track 90`; `cam03`, `cam05` ghi `Release`) |
 | `sequence_05` | `cam01` **frame 12–19** | **Rework** | `SNS` | `calib_step` = `0.75 deg`; CUSUM CP tại frame 12 (`2.18 -> 13.01 px`, `maxS=81.4`); xe đỗ `13.40 px` vs xe chạy `12.41 px` (`OLS intercept=14.76 px`) | Hiệu chuẩn lại extrinsic `cam01` từ frame 12 để residual ≤ 5 px (`< 0.5 deg`) |
-| `sequence_05` | `track 3 & track 8` **frame 14–15** | **Rework** | `LBL` | `implied_speed` = `95 m/s` (track 3) và `91 m/s` (track 8) — ID swap | Mở tối đa 2–4 lượt trong quỹ 6 lượt holdout xác nhận trên CVAT và nối lại đúng track ID |
+| `sequence_05` | `track 3 & track 8` **frame 14–15** | **Rework** | `LBL` | `implied_speed` = `95 m/s` (track 3) và `91 m/s` (track 8) — ID swap | Chưa xác nhận bằng mắt: mở 2–4 lượt trên CVAT (quỹ còn 11 lượt) để xác nhận, rồi nối lại đúng track ID |
 | `sequence_05` | `cam03`, `cam05` | **Hold** | `LBL` | Residual camera bình thường (`2.09–2.62 px`), giữ Hold theo sequence vì còn lỗi ID swap track 3–8 | Release sau khi sửa xong `cam01` và ID swap track 3–8 |

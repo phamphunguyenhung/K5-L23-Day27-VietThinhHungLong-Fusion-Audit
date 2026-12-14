@@ -20,3 +20,4 @@
    - Tránh chỉnh ngưỡng theo tập kiểm định holdout làm sai lệch kết quả đánh giá tổng quát.
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
    - ID swap giữa 2 track hoặc cuboid bị đặt nhảy vị trí. Mở 1 lượt ảnh tại frame nhảy tốc độ để xem ID có chuyển sang xe khác hay không.
+
