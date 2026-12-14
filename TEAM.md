@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): `VietThinhHungLong`
+- Lớp / Level: `K5-L2`
+- Nhánh thực hiện: `C`
+- Repo nhóm: `K5-L23-Day27-VietThinhHungLong-Fusion-Audit` (https://github.com/phamphunguyenhung/K5-L23-Day27-VietThinhHungLong-Fusion-Audit)
 
 ## Thành viên
 
@@ -13,12 +13,11 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
-
-*(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
+|   1 | Trần Thành Hùng | 2A202603247 | | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
+|   2 | Bùi Văn Thịnh | 2A202604040 | | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
+|   3 | Nguyễn Xuân Việt | 2A202604045 | | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt) |
+|   4 | Trần Nguyễn Phi Long | 2A202604058 | | P4 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+|   5 | Phạm Phú Nguyễn Hưng | 2A202604062 | | P5 | Điều phối (giữ giờ, 5 slide, CVAT bonus) |
 
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
 
