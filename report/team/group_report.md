@@ -4,7 +4,7 @@
 - **Repo nhóm:** `https://github.com/phamphunguyenhung/K5-L23-Day27-VietThinhHungLong-Fusion-Audit`
 
 ## 1. Tóm tắt số liệu `sequence_01..04` (n = 41 tracks)
-- `speed_ms`: tách 2 cụm rõ rệt — xe đỗ `≤ 0.58 m/s`, xe chạy `6.77 – 13.36 m/s`.
+- `speed_ms`: tách 2 cụm rõ rệt — xe đỗ `≤ 0.75 m/s` (max `0.75 m/s` ở `sequence_04` track 3), xe chạy `6.77 – 13.36 m/s`.
 - `median_residual_px`: median `2.55 px`, MAD `0.80 px`, p95 `4.89 px`, max `8.50 px`.
 - `size_cv`: p95 `0.021`, outlier `0.111` (`sequence_01`, track 3).
 - `max_yaw_jump_deg`: p95 `0.0°`, outlier `180.0°` (`sequence_03`, track 2).
@@ -16,4 +16,5 @@
 
 ## 3. CVAT Bonus & Trạng thái hiện tại
 - Đã triển khai `ket-qua/tinh-nang/fusion_audit_assistant.py` (3 lệnh CLI) gồm Smart Audit Queue (`local/audit_queue.html`), Calibration & Sync Inspector (CUSUM + OLS) và Audit Budget Guard.
-- **Việc còn chờ:** Thành viên xác nhận tối đa 30 lượt trên CVAT để điền `ket-qua/audit_log.csv` + precision/recall thực tế, sau đó tag `lock-d27` và chạy holdout `sequence_05` khi coach phát dữ liệu.
+- **Xác nhận trực quan & QC 6 (`P4`):** Đã hoàn tất **19/30 lượt mở ảnh** trong `ket-qua/audit_log.csv` (`seq01`: 6, `seq02`: 3, `seq03`: 6, `seq04`: 4), xác nhận **8/8 cờ đúng** (`precision = 8/8 = 100%`, `0` cờ sai) và kiểm mẫu sạch toàn bộ camera không có cờ; cập nhật đồng bộ `ket-qua/flags_01..04.csv`, `ket-qua/check_report.md`, `ket-qua/qc6.csv` và `ket-qua/decision.md`.
+- **Việc còn chờ:** Đẩy tag `lock-d27` lúc phút 80, sau đó chạy holdout `sequence_05` (`ket-qua/flags_holdout.csv`) một lần duy nhất khi coach phát dữ liệu (còn dư 11 lượt trong quỹ 30 lượt mở ảnh cho holdout).

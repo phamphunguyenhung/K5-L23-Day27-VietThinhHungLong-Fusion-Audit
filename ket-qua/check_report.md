@@ -1,22 +1,23 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27 (Nhóm VietThinhHungLong — Nhánh C)
 
-## 1. Bảng Precision theo luật (cập nhật sau khi nhóm xác nhận trên CVAT)
+## 1. Bảng Precision theo luật (đã xác nhận 8/8 cờ qua 19 lượt mở ảnh trong `audit_log.csv`)
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | sequence_01 | 1 | 0 | 0 | 0 | chưa kiểm (chờ CVAT) | cam03 frame 8–19 (1.10 deg) |
-| moving_only | sequence_03 | 1 | 0 | 0 | 0 | chưa kiểm (chờ CVAT) | cam05 frame 0–9 (moving-static 9.7 px) |
-| size_plausible | sequence_04 | 1 | 0 | 0 | 0 | chưa kiểm (chờ CVAT) | track 5 frame 0–19 (l=9.50, w=1.77, h=1.50) |
-| size_drift | sequence_01 | 1 | 0 | 0 | 0 | chưa kiểm (chờ CVAT) | track 3 frame 10–19 (+25% kích thước) |
-| yaw_flip | sequence_03 | 1 | 0 | 0 | 0 | chưa kiểm (chờ CVAT) | track 2 frame 6–9 (đảo đầu 180 deg) |
-| implied_speed | sequence_03 | 2 | 0 | 0 | 0 | chưa kiểm (chờ CVAT) | track 4 & track 6 frame 11–12 (84.5 m/s, ID swap) |
-| no_support | sequence_04 | 1 | 0 | 0 | 0 | chưa kiểm (chờ CVAT) | track 90 frame 4–11 (<10 pts, thực đo 0 pts) |
-| support_drop | sequence_01..04 | 0 | 0 | 0 | 0 | chưa kiểm | Luật bổ sung (giảm <30% baseline LiDAR) |
-| ground_float | sequence_01..04 | 0 | 0 | 0 | 0 | chưa kiểm | Luật bổ sung (lệch cao độ mặt đất >0.30 m) |
+| calib_step | sequence_01 | 1 | 1 | 1 | 0 | 1/1 (100%) | cam03 frame 8–19 (1.10 deg; xác nhận frame 8 xe đỗ T2=15.8 px, xe chạy T7=23.6 px cùng lệch) |
+| moving_only | sequence_03 | 1 | 1 | 1 | 0 | 1/1 (100%) | cam05 frame 0–9 (moving-static 9.7 px; xác nhận frame 4 xe đỗ T6=2.7 px vs xe chạy T7=11.1 px) |
+| size_plausible | sequence_04 | 1 | 1 | 1 | 0 | 1/1 (100%) | track 5 frame 0–19 (l=9.50 m tràn khỏi thân xe con trên cam01 frame 5) |
+| size_drift | sequence_01 | 1 | 1 | 1 | 0 | 1/1 (100%) | track 3 frame 10–19 (l tăng 4.35 -> 5.44 m, +25% trên cam05 frame 2 & 15) |
+| yaw_flip | sequence_03 | 1 | 1 | 1 | 0 | 1/1 (100%) | track 2 frame 6–9 (đảo hướng -180° -> 0° trên cam01 frame 5 & 7) |
+| implied_speed | sequence_03 | 2 | 2 | 2 | 0 | 2/2 (100%) | track 4 & track 6 frame 11–12 (84.5 m/s; xác nhận tráo ID trên cam03 frame 11 & 12) |
+| no_support | sequence_04 | 1 | 1 | 1 | 0 | 1/1 (100%) | track 90 frame 4–11 (0 pts trên mặt đường; ảnh cam01 frame 7 là mặt đường trống, ghost box) |
+| support_drop | sequence_01..04 | 0 | 0 | 0 | 0 | 0/0 (không cờ) | Luật bổ sung (giảm <30% baseline LiDAR) |
+| ground_float | sequence_01..04 | 0 | 0 | 0 | 0 | 0/0 (không cờ) | Luật bổ sung (lệch cao độ mặt đất >0.30 m) |
+| **Tổng cộng** | **sequence_01..04** | **8** | **8** | **8** | **0** | **8/8 (100%)** | **19/30 lượt mở ảnh** (seq01: 6, seq02: 3, seq03: 6, seq04: 4; dư 11 lượt cho holdout) |
 
 **Sequence sạch (`sequence_02`) và điều chỉnh ngưỡng:**
-- `sequence_02` cho **0 cờ** trên cả 8 luật với bộ ngưỡng trong `ket-qua/thresholds.yaml` (residual trung vị toàn sequence 2.5 px, max 4.6 px; `size_cv` max 0.000; `max_yaw_jump_deg` max 0.0°; `max_step_speed` 13.6 m/s).
-- Khi đối chiếu `sequence_02` sạch cùng phân bố 41 track của `sequence_01..04`, nhóm giữ `calib_deg: 0.5`, đặt `moving_speed_ms: 1.5` (nằm giữa khoảng trống 0.58–6.77 m/s), `size_cv: 0.04` (gấp ~2x p95=0.021 để không báo giả trên jitter nhỏ), `yaw_jump_deg: 90` và `v_max_car_ms: 35` (trên max thực tế 14.1 m/s).
+- `sequence_02` cho **0 cờ** trên cả 8 luật với bộ ngưỡng trong `ket-qua/thresholds.yaml` (residual trung vị toàn sequence 2.5 px, max 4.6 px; `size_cv` max 0.000; `max_yaw_jump_deg` max 0.0°; `max_step_speed` 13.6 m/s) và đã kiểm mẫu trực quan cả 3 camera (`cam01` 3.7 px, `cam03` 0.9 px, `cam05` 5.5 px) không phát hiện lỗi bỏ sót.
+- Khi đối chiếu `sequence_02` sạch cùng phân bố 41 track của `sequence_01..04`, nhóm giữ `calib_deg: 0.5`, đặt `moving_speed_ms: 1.5` (nằm giữa khoảng trống xe đỗ `≤ 0.75 m/s` và xe chạy `≥ 6.77 m/s`), `size_cv: 0.04` (gấp ~2x p95=0.021 để không báo giả trên jitter nhỏ), `yaw_jump_deg: 90` và `v_max_car_ms: 35` (trên max thực tế 14.1 m/s).
 
 ---
 
@@ -42,4 +43,5 @@
 - **Synchronization (`sequence_03 · cam05` frame 0–9):** Khi camera và LiDAR lệch timestamp $\Delta t$, xe đỗ không dịch chuyển nên residual giữ nguyên ở baseline (`2.08 px`), trong khi xe chạy dịch chuyển $v \cdot \Delta t$ khiến residual tăng tuyến tính theo vận tốc (`slope = +1.981 px/(m/s)`, `moving - static = +7.51 px` toàn sequence và `+9.7 px` trong đoạn frame 0–9).
 
 **Recall (Nhánh C):**
-- Chưa tính recall cuối cùng vì nhóm chưa hoàn tất xác nhận độc lập trên CVAT (`mẫu số = 0` lỗi đã xác nhận thủ công). Sau khi nhóm hoàn tất xác nhận tối đa 30 lượt trong `audit_log.csv`, cập nhật `recall = đúng_xác_nhận / tổng_lỗi_đã_xác_nhận` (chỉ áp dụng trong phạm vi các track/frame đã kiểm, không suy rộng ra toàn bộ dataset).
+- Trên tập các mẫu/cờ đã kiểm độc lập bằng mắt qua **19 lượt mở ảnh** trong `ket-qua/audit_log.csv` (gồm cả 8 cờ báo và 6 lượt kiểm mẫu camera sạch ở `seq01..04`), tổng số lỗi thật phát hiện được là **8 lỗi**, và bộ kiểm tra bắt được **8/8 lỗi** (`recall trên tập đã kiểm = 8/8 = 100%`, `0` lỗi bỏ sót trong 6 lượt kiểm mẫu camera sạch).
+- *Giới hạn mẫu số:* Con số `8/8` chỉ có giá trị trong phạm vi 19 lượt `(seq, frame, track, cam)` đã mở ảnh, không suy rộng thành recall tuyệt đối cho toàn bộ các frame chưa mở.
